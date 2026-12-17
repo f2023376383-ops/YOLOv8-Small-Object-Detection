@@ -1,0 +1,8 @@
+,Baseline YOLOv8s (6 COCO classes),"Fine-tuned (8 classes, no tricycle)",Fine-tuned (all 10 classes)
+Precision,0.2768,0.4789,0.4352
+Recall,0.1376,0.3709,0.3504
+mAP@0.5,0.1086,0.3508,0.3155
+mAP@0.5:0.95,0.0591,0.2003,0.1792
+Inference (ms),6.602,8.444,8.444
+Total (ms),9.3656,11.9498,11.9498
+FPS,106.7739,83.6836,83.6836
