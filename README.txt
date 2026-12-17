@@ -1,89 +1,64 @@
-YOLOv8 SMALL OBJECT DETECTION Assignment 2 - AI-375 Computer Vision
+YOLOv8 SMALL OBJECT DETECTION
+Assignment 2 - AI-375 Computer Vision
 
-Student: Salman Mansoor Student ID: F2023376383
+PROJECT OVERVIEW
+This project compares a pretrained YOLOv8s model with a fine-tuned YOLOv8s model for small object detection using the VisDrone dataset.
 
-1.  PROJECT OVERVIEW This project compares a pretrained YOLOv8s model
-    with a fine-tuned YOLOv8s model for object detection on the VisDrone
-    dataset. The main aim is to study how fine-tuning affects the
-    detection of small objects in aerial images.
+STUDENT
+Name: Salman Mansoor
+Student ID: F2023376383
+Course: AI-375 Computer Vision
 
-2.  DATASET Dataset: VisDrone Training images: 6,471 Validation images:
-    548 Test-dev images: 1,610 Number of VisDrone classes: 10
+DATASET
+Dataset: VisDrone
+Training images: 6,471
+Validation images: 548
+Test-dev images: 1,610
+The test-challenge split was not used because it does not provide ground-truth labels.
 
-The test-dev split was used for evaluation. The test-challenge split was
-not used because it does not contain public labels.
+TRAINING CONFIGURATION
+Model: YOLOv8s
+Epochs: 30
+Batch size: 16
+Image size: 640
+Optimizer: AdamW
+Initial learning rate: 0.001
+Random seed: 42
 
-3.  MODEL TRAINING Model: YOLOv8s Pretrained weights: yolov8s.pt Epochs:
-    30 Batch size: 16 Image size: 640 x 640 Optimizer: AdamW Initial
-    learning rate: 0.001 Seed: 42 Workers: 2
+MODEL WEIGHTS
+The model files are hosted on Google Drive because they are too large for a normal GitHub web upload.
 
-The model was trained on the training split and checked using the
-validation split. The test-dev split was kept for final evaluation.
+Best model (best.pt):
+https://drive.google.com/file/d/1v1VQ-yV7JNjVgY_IERVC24YYxYEI7a-i/view?usp=drive_link
 
-4.  MAIN RESULTS Baseline model (COCO-mapped classes): Precision: 0.2768
-    Recall: 0.1376 mAP@0.5: 0.1086 mAP@0.5:0.95: 0.0591
+Last checkpoint (last.pt):
+https://drive.google.com/file/d/1dkPIk0GPhpsjp-klM1SmngfMQ9iRmaoJ/view?usp=drive_link
 
-Fine-tuned model (10 VisDrone classes): Precision: 0.4352 Recall: 0.3504
-mAP@0.5: 0.3155 mAP@0.5:0.95: 0.1792
+Make sure the Google Drive sharing permission is set to "Anyone with the link - Viewer" so the evaluator can access the files.
 
-Fine-tuned model (8 classes, excluding tricycle classes): Precision:
-0.4789 Recall: 0.3709 mAP@0.5: 0.3508 mAP@0.5:0.95: 0.2003
+PROJECT CONTENTS
+- Technical report: Word document in the main project folder
+- README.txt: project information and model links
+- Models: model weights are provided through the Google Drive links above
+- Results: evaluation JSON files, comparison table, graphs, sample detections, confidence comparison, and training configuration
+- Demo: demo_detected.mp4
+- Source: Colab notebook (.ipynb) and its PDF copy
 
-IMPORTANT: The baseline uses six COCO-mapped categories, while the
-fine-tuned 8-class result uses eight VisDrone categories. Therefore,
-these results do not represent a perfectly class-matched comparison.
-Refer to the technical report for this limitation and the full
-evaluation details.
+RESULTS
+The project evaluates the baseline and fine-tuned models using Precision, Recall, mAP@0.5, mAP@0.5:0.95, inference time, and FPS. The report explains the class-mapping difference between the baseline and fine-tuned evaluations and discusses this as a limitation.
 
-5.  SPEED TEST A separate speed benchmark was performed on 200 test
-    images after warm-up: Baseline: 106.77 FPS Fine-tuned: 83.68 FPS
+DEMO
+A 20-second video-based detection demo is included in the Demo folder. It processes a pre-recorded video; it is not a live webcam demonstration.
 
-The speed values above are from the separate benchmark. The video
-demonstration was processed at approximately 2.36 FPS in the Colab
-environment. It is a processed video demonstration, not a claim of
-25-FPS live webcam performance.
+HOW TO USE THE MODEL
+Install Ultralytics:
+pip install ultralytics
 
-6.  DEMONSTRATION The project includes a 20-second processed traffic
-    video with YOLOv8 detection boxes, class labels, and confidence
-    scores.
+Download best.pt from the Google Drive link above, then run:
+from ultralytics import YOLO
+model = YOLO("best.pt")
+results = model.predict(source="your_video.mp4", imgsz=640, conf=0.25, save=True)
 
-7.  PROJECT FILES
-
--   Technical report:
-    YOLOv8_Small_Object_Detection_Technical_Report.docx
--   Source notebook: Source_Notebook.ipynb
--   Notebook PDF: Source_Notebook.pdf
--   Best trained model: best.pt
--   Last trained model: last.pt
--   Demo video: demo_detected.mp4
--   Evaluation results: all_results.json
--   Comparison table: comparison_table.csv
--   Performance graph: performance_comparison.png
--   Training loss curves: loss_curves.png
--   Sample detections: sample_detections.png
--   Confidence comparison: confidence_comparison.csv
--   Training configuration and plots: finetune_v8s/
-
-8.  HOW TO USE THE MODEL Install the required package: pip install
-    ultralytics
-
-Load the trained model: from ultralytics import YOLO model =
-YOLO(“best.pt”)
-
-Run detection on an image: results = model.predict(source=“image.jpg”,
-imgsz=640, conf=0.25, save=True)
-
-Run detection on a video: results = model.predict(source=“video.mp4”,
-imgsz=640, conf=0.25, save=True)
-
-9.  REFERENCES
-
--   Ultralytics YOLO documentation: https://docs.ultralytics.com/
--   VisDrone dataset website:
-    https://github.com/VisDrone/VisDrone-Dataset
--   VisDrone paper: https://arxiv.org/abs/1804.07437
-
-10. NOTE The reported values are from this project’s evaluation outputs.
-    Results may vary with hardware, software versions, and inference
-    settings. See the technical report and notebook for methodology,
-    detailed outputs, and discussion.
+REFERENCES
+- Ultralytics YOLO documentation: https://docs.ultralytics.com/
+- VisDrone dataset: https://github.com/VisDrone/VisDrone-Dataset
